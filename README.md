@@ -2,7 +2,7 @@
 
 Jeu éducatif en terminal pour apprendre les commandes shell courantes en résolvant des énigmes et en trouvant des fichiers cachés.
 
-> **Adaptation française et réécriture : MAMA NADY (GitHub : [c37950803-bit](https://github.com/c37950803-bit))**  
+> **Adaptation française et réécriture : camerouncameroun (GitHub : [c37950803-bit](https://github.com/c37950803-bit))**  
 > D'après l'œuvre originale *Terminal Quest: The Lost Server* de **Alexander Haberzettl** (GitHub : [alexanderhaberzettl](https://github.com/alexanderhaberzettl)), distribuée sous licence MIT.
 
 ## L'histoire
@@ -110,6 +110,6 @@ Ce projet est distribué sous **licence MIT**. Le texte complet figure dans le f
 Conformément à la licence MIT, les mentions de droits d'auteur sont conservées :
 
 - **Œuvre originale** : Copyright (c) Alexander Haberzettl — *Terminal Quest: The Lost Server*, dépôt original : `https://github.com/alexanderhaberzettl/terminal-quest`.
-- **Adaptation française** : Copyright (c) 2026 MAMA NADY (c37950803-bit) — traduction complète, corrections d'encodage et documentation.
+- **Adaptation française** : Copyright (c) 2026 camerouncameroun (c37950803-bit) — traduction complète, corrections d'encodage et documentation.
 
 Toute copie ou réutilisation doit conserver ces mentions et le texte de la licence MIT.
