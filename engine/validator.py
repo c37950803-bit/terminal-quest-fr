@@ -3,9 +3,9 @@ import re
 
 
 def check_goals(goals, sandbox_root, cwd, last_stdout=""):
-    """Check all goals for a level. Returns (all_passed, results).
+    """Vérifie tous les objectifs d'un niveau. Retourne (all_passed, results).
 
-    Each result is a dict with 'type', 'passed', and 'description'.
+    Chaque résultat est un dict avec 'type', 'passed' et 'description'.
     """
     results = []
     all_passed = True
@@ -18,12 +18,12 @@ def check_goals(goals, sandbox_root, cwd, last_stdout=""):
         if goal_type == "file_exists":
             path = os.path.join(sandbox_root, goal["path"])
             passed = os.path.isfile(path)
-            description = f"File exists: {goal['path']}"
+            description = f"Fichier présent : {goal['path']}"
 
         elif goal_type == "file_absent":
             path = os.path.join(sandbox_root, goal["path"])
             passed = not os.path.exists(path)
-            description = f"File removed: {goal['path']}"
+            description = f"Fichier supprimé : {goal['path']}"
 
         elif goal_type == "file_contains":
             path = os.path.join(sandbox_root, goal["path"])
@@ -35,18 +35,18 @@ def check_goals(goals, sandbox_root, cwd, last_stdout=""):
                     passed = bool(re.search(target, content))
                 else:
                     passed = target in content
-            description = f"File contains expected content: {goal['path']}"
+            description = f"Le fichier contient le texte attendu : {goal['path']}"
 
         elif goal_type == "file_moved":
             old_path = os.path.join(sandbox_root, goal["from"])
             new_path = os.path.join(sandbox_root, goal["to"])
             passed = not os.path.exists(old_path) and os.path.isfile(new_path)
-            description = f"File moved from {goal['from']} to {goal['to']}"
+            description = f"Fichier déplacé de {goal['from']} vers {goal['to']}"
 
         elif goal_type == "dir_exists":
             path = os.path.join(sandbox_root, goal["path"])
             passed = os.path.isdir(path)
-            description = f"Directory exists: {goal['path']}"
+            description = f"Dossier présent : {goal['path']}"
 
         elif goal_type == "output_contains":
             target = goal["value"]
@@ -54,14 +54,14 @@ def check_goals(goals, sandbox_root, cwd, last_stdout=""):
                 passed = bool(re.search(target, last_stdout))
             else:
                 passed = target in last_stdout
-            description = f"Command output contains: {goal['value']}"
+            description = f"La sortie de commande contient : {goal['value']}"
 
         elif goal_type == "file_count":
             path = os.path.join(sandbox_root, goal["path"])
             if os.path.isdir(path):
                 count = len(os.listdir(path))
                 passed = count == goal["count"]
-            description = f"Directory {goal['path']} has {goal['count']} items"
+            description = f"Le dossier {goal['path']} contient {goal['count']} éléments"
 
         if not passed:
             all_passed = False

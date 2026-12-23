@@ -18,9 +18,9 @@ class Level:
 
 
 def load_levels(levels_dir):
-    """Load all levels from JSON files in the levels directory.
+    """Charge tous les niveaux depuis les fichiers JSON du dossier levels.
 
-    Returns a list of Level objects sorted by id.
+    Retourne une liste d'objets Level triés par id.
     """
     levels = []
 
@@ -29,7 +29,7 @@ def load_levels(levels_dir):
             continue
 
         filepath = os.path.join(levels_dir, filename)
-        with open(filepath, "r") as f:
+        with open(filepath, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         for level_data in data.get("levels", []):
@@ -40,14 +40,14 @@ def load_levels(levels_dir):
 
 
 def get_chapter_title(chapter_num):
-    """Return the chapter title for a given chapter number."""
+    """Retourne le titre d'un chapitre à partir de son numéro."""
     titles = {
-        1: "First Steps — Learning to See",
-        2: "Creating & Destroying — Shaping the World",
-        3: "Reading & Writing — The Power of Words",
-        4: "Moving & Copying — Rearranging Reality",
-        5: "Searching — Finding the Unfindable",
-        6: "Pipes & Power — Chaining Commands",
-        7: "The Final Challenge — The Master's Test",
+        1: "Premiers pas — Apprendre à voir",
+        2: "Créer et détruire — Façonner le monde",
+        3: "Lire et écrire — Le pouvoir des mots",
+        4: "Déplacer et copier — Réorganiser la réalité",
+        5: "Chercher — Trouver l'introuvable",
+        6: "Tubes et puissance — Enchaîner les commandes",
+        7: "Le défi final — L'épreuve du maître",
     }
-    return titles.get(chapter_num, f"Chapter {chapter_num}")
+    return titles.get(chapter_num, f"Chapitre {chapter_num}")

@@ -3,13 +3,13 @@
     {
       "id": "4-1",
       "chapter": 4,
-      "title": "Reorganization",
-      "narrative": "The server's filing system is a disaster. A critical report ended up in the wrong directory. You need to move it to where it belongs.",
-      "riddle": "A file is lost, not where it should be,\n'report.txt' belongs in the 'reports' directory.\nMove it there, restore the order,\nSlide the file across the border.",
+      "title": "Réorganisation",
+      "narrative": "Le système de classement du serveur est un désastre. Un rapport important a atterri dans le mauvais dossier. Tu dois le déplacer là où il doit être.",
+      "riddle": "Un fichier est perdu, pas à sa place,\n'report.txt' va dans le dossier 'reports'.\nDéplace-le là, rétablis l'ordre,\nFais glisser le fichier par-delà la porte.",
       "commands_taught": ["mv"],
       "sandbox": {
         "files": {
-          "report.txt": "Quarterly Report Q4 2003: All systems nominal."
+          "report.txt": "Rapport trimestriel T4 2003 : tous les systèmes sont nominaux."
         },
         "dirs": ["reports", "trash"]
       },
@@ -17,9 +17,9 @@
         {"type": "file_moved", "from": "report.txt", "to": "reports/report.txt"}
       ],
       "hints": [
-        "You need to move a file from one location to another.",
-        "The 'mv' command moves (or renames) files: mv source destination",
-        "Try: mv report.txt reports/"
+        "Tu dois déplacer un fichier d'un endroit à un autre.",
+        "La commande 'mv' déplace (ou renomme) des fichiers : mv source destination",
+        "Essaie : mv report.txt reports/"
       ],
       "points": 10,
       "par_time_seconds": 60
@@ -27,14 +27,14 @@
     {
       "id": "4-2",
       "chapter": 4,
-      "title": "The Rename",
-      "narrative": "The security system requires a key file to have a very specific name. The file exists, but its name is wrong. You need to rename it without changing its content.",
-      "riddle": "A file called 'old_key.dat' must change its face,\nRename it to 'master_key.dat' to take its place.\nSame command as moving, just a different game —\nWhen source and destination share a folder's frame.",
+      "title": "Le renommage",
+      "narrative": "Le système de sécurité exige qu'un fichier clé porte un nom très précis. Le fichier existe, mais son nom est faux. Tu dois le renommer sans changer son contenu.",
+      "riddle": "Un fichier nommé 'old_key.dat' doit changer de face,\nRenomme-le 'master_key.dat' pour qu'il prenne sa place.\nMême commande que pour déplacer, un autre jeu —\nQuand source et destination partagent le même milieu.",
       "commands_taught": ["mv (rename)"],
       "sandbox": {
         "files": {
           "old_key.dat": "MASTER_KEY_CONTENT_X9F2A",
-          "readme.txt": "Rename old_key.dat to master_key.dat to activate security."
+          "readme.txt": "Renomme old_key.dat en master_key.dat pour activer la sécurité."
         },
         "dirs": []
       },
@@ -42,9 +42,9 @@
         {"type": "file_moved", "from": "old_key.dat", "to": "master_key.dat"}
       ],
       "hints": [
-        "Renaming a file is the same as 'moving' it to a new name in the same directory.",
-        "The 'mv' command works for renaming too: mv oldname newname",
-        "Try: mv old_key.dat master_key.dat"
+        "Renommer un fichier revient à le 'déplacer' sous un nouveau nom dans le même dossier.",
+        "La commande 'mv' sert aussi à renommer : mv ancien_nom nouveau_nom",
+        "Essaie : mv old_key.dat master_key.dat"
       ],
       "points": 10,
       "par_time_seconds": 60
@@ -52,9 +52,9 @@
     {
       "id": "4-3",
       "chapter": 4,
-      "title": "Backup Protocol",
-      "narrative": "Before modifying any critical file, a good sysadmin always makes a backup first. Copy the critical database file before anything happens to it.",
-      "riddle": "The database is precious, don't let it be lost,\nMake a copy now, whatever the cost.\nDuplicate 'database.db' to 'database.db.bak',\nA backup ensures you can always go back.",
+      "title": "Protocole de sauvegarde",
+      "narrative": "Avant de modifier un fichier critique, un bon administrateur fait toujours une copie de sécurité. Copie le fichier de base de données critique avant qu'il ne lui arrive quoi que ce soit.",
+      "riddle": "La base est précieuse, ne la perds pas,\nFais une copie maintenant, quoi qu'il en coûte.\nDuplique 'database.db' en 'database.db.bak',\nUne sauvegarde permet toujours de revenir en arrière.",
       "commands_taught": ["cp"],
       "sandbox": {
         "files": {
@@ -68,9 +68,9 @@
         {"type": "file_contains", "path": "database.db.bak", "value": "CRITICAL DATA"}
       ],
       "hints": [
-        "You need to duplicate a file — the original must stay intact.",
-        "The 'cp' command copies files: cp source destination",
-        "Try: cp database.db database.db.bak"
+        "Tu dois dupliquer un fichier — l'original doit rester intact.",
+        "La commande 'cp' copie des fichiers : cp source destination",
+        "Essaie : cp database.db database.db.bak"
       ],
       "points": 15,
       "par_time_seconds": 60
@@ -78,17 +78,17 @@
     {
       "id": "4-4",
       "chapter": 4,
-      "title": "Mass Migration",
-      "narrative": "The log files are scattered across the main directory. All files ending in '.log' need to be moved into the 'archive' folder. There are too many to move one by one...",
-      "riddle": "Logs are everywhere, cluttering the view,\nMove them all at once — a wildcard will do.\nEvery '.log' file to 'archive' must go,\nUse a star to catch them in a single flow.",
+      "title": "Migration massive",
+      "narrative": "Les fichiers journaux sont éparpillés dans le dossier principal. Tous les fichiers qui se terminent par '.log' doivent être déplacés dans le dossier 'archive'. Ils sont trop nombreux pour les déplacer un par un...",
+      "riddle": "Les journaux traînent partout, brouillant la vue,\nDéplace-les tous d'un coup — un joker fait le reste.\nChaque fichier '.log' doit filer vers 'archive',\nUne étoile les attrape d'un seul coup de barre.",
       "commands_taught": ["mv with wildcards"],
       "sandbox": {
         "files": {
-          "access.log": "access log data",
-          "error.log": "error log data",
-          "system.log": "system log data",
-          "debug.log": "debug log data",
-          "keep_this.txt": "This is not a log file — don't move me!"
+          "access.log": "données du journal d'accès",
+          "error.log": "données du journal d'erreurs",
+          "system.log": "données du journal système",
+          "debug.log": "données du journal de débogage",
+          "keep_this.txt": "Ce n'est pas un fichier journal — ne me déplace pas !"
         },
         "dirs": ["archive"]
       },
@@ -100,9 +100,9 @@
         {"type": "file_exists", "path": "keep_this.txt"}
       ],
       "hints": [
-        "You need to move multiple files that share a common pattern.",
-        "The '*' wildcard matches any characters: *.log matches all .log files.",
-        "Try: mv *.log archive/"
+        "Tu dois déplacer plusieurs fichiers qui partagent un motif commun.",
+        "Le joker '*' remplace n'importe quels caractères : *.log correspond à tous les fichiers .log.",
+        "Essaie : mv *.log archive/"
       ],
       "points": 20,
       "par_time_seconds": 90

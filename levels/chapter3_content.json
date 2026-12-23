@@ -3,14 +3,14 @@
     {
       "id": "3-1",
       "chapter": 3,
-      "title": "The Message",
-      "narrative": "You've cleaned up the server, but there's a locked file containing a message from the phantom_admin. You need to read its contents to get the next password fragment.",
-      "riddle": "A file named 'encrypted_note.txt' holds a key,\nRead its contents for all to see.\nA feline command will show what's inside —\nThe password fragment can no longer hide.",
+      "title": "Le message",
+      "narrative": "Tu as nettoyé le serveur, mais il reste un fichier verrouillé contenant un message de phantom_admin. Tu dois lire son contenu pour obtenir le fragment de mot de passe suivant.",
+      "riddle": "Un fichier nommé 'encrypted_note.txt' garde une clé,\nLis son contenu pour tout dévoiler.\nUne commande féline montrera l'intérieur —\nLe fragment de mot de passe ne peut plus se cacher.",
       "commands_taught": ["cat"],
       "sandbox": {
         "files": {
-          "encrypted_note.txt": "PASSWORD FRAGMENT #3: QUE\nThe phantom_admin whispers: 'You're getting closer...'",
-          "decoy_note.txt": "This is not the note you're looking for."
+          "encrypted_note.txt": "PASSWORD FRAGMENT #3: QUE\nphantom_admin murmure : « Tu approches du but... »",
+          "decoy_note.txt": "Ce n'est pas la note que tu cherches."
         },
         "dirs": []
       },
@@ -18,9 +18,9 @@
         {"type": "output_contains", "value": "PASSWORD FRAGMENT #3"}
       ],
       "hints": [
-        "You need to display the contents of a file in the terminal.",
-        "Think of a small furry animal... the command 'concatenates' files to output.",
-        "Try: cat encrypted_note.txt"
+        "Tu dois afficher le contenu d'un fichier dans le terminal.",
+        "Pense à un petit animal à fourrure... la commande 'concatène' les fichiers à l'affichage.",
+        "Essaie : cat encrypted_note.txt"
       ],
       "points": 10,
       "par_time_seconds": 60
@@ -28,13 +28,13 @@
     {
       "id": "3-2",
       "chapter": 3,
-      "title": "The Inscription",
-      "narrative": "The server demands a passphrase to unlock the next area. You must write the word 'OPEN_SESAME' into a file called 'passphrase.txt'. The server will check the file's contents.",
-      "riddle": "Write your words into a file so new,\n'passphrase.txt' awaits your verbal glue.\nThe word 'OPEN_SESAME' must be stored inside,\nEcho your voice, let the text reside.",
+      "title": "L'inscription",
+      "narrative": "Le serveur exige une phrase secrète pour déverrouiller la zone suivante. Tu dois écrire le mot 'OPEN_SESAME' dans un fichier appelé 'passphrase.txt'. Le serveur vérifiera le contenu du fichier.",
+      "riddle": "Écris tes mots dans un fichier tout neuf,\n'passphrase.txt' attend ton texte comme un vœu.\nLe mot 'OPEN_SESAME' doit y être inscrit,\nFais entendre ta voix, que le texte soit écrit.",
       "commands_taught": ["echo", ">"],
       "sandbox": {
         "files": {
-          "instructions.txt": "Write 'OPEN_SESAME' to a file called 'passphrase.txt' to proceed."
+          "instructions.txt": "Écris 'OPEN_SESAME' dans un fichier appelé 'passphrase.txt' pour continuer."
         },
         "dirs": []
       },
@@ -43,9 +43,9 @@
         {"type": "file_contains", "path": "passphrase.txt", "value": "OPEN_SESAME"}
       ],
       "hints": [
-        "You need to create a file with specific text content.",
-        "The 'echo' command prints text. The '>' operator redirects output to a file.",
-        "Try: echo OPEN_SESAME > passphrase.txt"
+        "Tu dois créer un fichier contenant un texte précis.",
+        "La commande 'echo' affiche du texte. L'opérateur '>' redirige la sortie vers un fichier.",
+        "Essaie : echo OPEN_SESAME > passphrase.txt"
       ],
       "points": 15,
       "par_time_seconds": 90
@@ -53,13 +53,13 @@
     {
       "id": "3-3",
       "chapter": 3,
-      "title": "The Long Scroll",
-      "narrative": "You've found the phantom_admin's log file. It's hundreds of lines long! The clue you need is on the very last line. You don't need to read the whole thing...",
-      "riddle": "A scroll so long, it fills the screen with text,\nBut only the last line holds what comes next.\nDon't read it all — just grab the tail,\nThe final words will tell the tale.",
+      "title": "Le long parchemin",
+      "narrative": "Tu as trouvé le fichier journal de phantom_admin. Il fait des centaines de lignes ! L'indice qu'il te faut est sur la toute dernière ligne. Pas besoin de tout lire...",
+      "riddle": "Un parchemin si long qu'il remplit l'écran,\nMais seule la dernière ligne dit ce qu'on attend.\nNe lis pas tout — prends juste la queue,\nLes derniers mots livreront le mieux.",
       "commands_taught": ["tail"],
       "sandbox": {
         "files": {
-          "server_log.txt": "Log entry 001: System boot\nLog entry 002: Memory check passed\nLog entry 003: Disk check passed\nLog entry 004: Network initialized\nLog entry 005: Running diagnostics\nLog entry 006: Loading modules\nLog entry 007: User database loaded\nLog entry 008: Security scan started\nLog entry 009: Firewall rules applied\nLog entry 010: Backup system online\nLog entry 011: Monitoring services started\nLog entry 012: System health: OK\nLog entry 013: Scheduled tasks loaded\nLog entry 014: Mail server initialized\nLog entry 015: Web server started\nLog entry 016: Database connection pool ready\nLog entry 017: Cache warmed up\nLog entry 018: API gateway online\nLog entry 019: All services running\nLog entry 020: PASSWORD FRAGMENT #4: ST_"
+          "server_log.txt": "Entrée 001 : démarrage du système\nEntrée 002 : vérification mémoire réussie\nEntrée 003 : vérification disque réussie\nEntrée 004 : réseau initialisé\nEntrée 005 : diagnostic en cours\nEntrée 006 : chargement des modules\nEntrée 007 : base des utilisateurs chargée\nEntrée 008 : analyse de sécurité lancée\nEntrée 009 : règles du pare-feu appliquées\nEntrée 010 : système de sauvegarde en ligne\nEntrée 011 : services de surveillance lancés\nEntrée 012 : santé du système : OK\nEntrée 013 : tâches planifiées chargées\nEntrée 014 : serveur de messagerie initialisé\nEntrée 015 : serveur web démarré\nEntrée 016 : pool de connexions à la base prêt\nEntrée 017 : cache préchauffé\nEntrée 018 : passerelle API en ligne\nEntrée 019 : tous les services tournent\nEntrée 020 : PASSWORD FRAGMENT #4: ST_"
         },
         "dirs": []
       },
@@ -67,9 +67,9 @@
         {"type": "output_contains", "value": "PASSWORD FRAGMENT #4"}
       ],
       "hints": [
-        "You only need the last few lines of a very long file.",
-        "The 'tail' command shows the last lines of a file (opposite of 'head').",
-        "Try: tail server_log.txt"
+        "Tu n'as besoin que des dernières lignes d'un très long fichier.",
+        "La commande 'tail' affiche les dernières lignes d'un fichier (l'inverse de 'head').",
+        "Essaie : tail server_log.txt"
       ],
       "points": 15,
       "par_time_seconds": 90
@@ -77,13 +77,13 @@
     {
       "id": "3-4",
       "chapter": 3,
-      "title": "Appending the Log",
-      "narrative": "The server's authentication log 'auth.log' needs your name added to it. But be careful — you must APPEND to the log, not overwrite it! The existing entries must remain intact.",
-      "riddle": "The file 'auth.log' tracks who's been here before,\nAdd your name without erasing the lore.\nOne arrow overwrites, but two will append —\nAdd 'PLAYER_LOGGED_IN' to the very end.",
+      "title": "Ajouter au journal",
+      "narrative": "Le journal d'authentification du serveur, 'auth.log', doit recevoir ton nom. Mais attention — tu dois AJOUTER au journal, pas l'écraser ! Les entrées existantes doivent rester intactes.",
+      "riddle": "Le fichier 'auth.log' garde qui est passé avant,\nAjoute ton nom sans effacer le vent.\nUne flèche écrase, deux autres rallongent —\nAjoute 'PLAYER_LOGGED_IN' à la fin qui prolonge.",
       "commands_taught": ["echo", ">>"],
       "sandbox": {
         "files": {
-          "auth.log": "phantom_admin logged in: 2003-01-15\nroot logged in: 2003-06-20\nguest logged in: 2003-12-01\n"
+          "auth.log": "phantom_admin connecté : 2003-01-15\nroot connecté : 2003-06-20\nguest connecté : 2003-12-01\n"
         },
         "dirs": []
       },
@@ -92,9 +92,9 @@
         {"type": "file_contains", "path": "auth.log", "value": "PLAYER_LOGGED_IN"}
       ],
       "hints": [
-        "You need to ADD text to the end of a file without erasing existing content.",
-        "'>' overwrites a file, but '>>' appends to the end.",
-        "Try: echo PLAYER_LOGGED_IN >> auth.log"
+        "Tu dois AJOUTER du texte à la fin d'un fichier sans effacer son contenu.",
+        "'>' écrase un fichier, mais '>>' ajoute à la fin.",
+        "Essaie : echo PLAYER_LOGGED_IN >> auth.log"
       ],
       "points": 15,
       "par_time_seconds": 90

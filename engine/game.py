@@ -22,11 +22,11 @@ class Game:
         self.running = True
 
     def run(self, resume=False):
-        """Main game loop."""
+        """Boucle principale du jeu."""
         renderer.print_title()
 
         if resume and self.score.load():
-            # Find the level after the last completed one
+            # Trouver le niveau qui suit le dernier niveau terminé
             found = False
             for i, level in enumerate(self.levels):
                 if level.id == self.score.last_completed_level:
@@ -35,11 +35,11 @@ class Game:
                     break
             if found and self.current_level_index < len(self.levels):
                 renderer.info(
-                    f"\n  Resuming from level {self.levels[self.current_level_index].id} "
-                    f"(Score: {self.score.total_score})\n"
+                    f"\n  Reprise au niveau {self.levels[self.current_level_index].id} "
+                    f"(Score : {self.score.total_score})\n"
                 )
             elif found:
-                renderer.success("\n  You've already completed all levels!")
+                renderer.success("\n  Tu as déjà terminé tous les niveaux !")
                 renderer.print_game_over(
                     self.score.total_score,
                     self.score.levels_completed,
@@ -51,7 +51,7 @@ class Game:
         else:
             input(
                 renderer.colorize(
-                    "\n  Press ENTER to begin your quest...\n", renderer.Color.DIM
+                    "\n  Appuie sur ENTRÉE pour commencer ta quête...\n", renderer.Color.DIM
                 )
             )
 
@@ -60,7 +60,7 @@ class Game:
         while self.running and self.current_level_index < len(self.levels):
             level = self.levels[self.current_level_index]
 
-            # Show chapter intro on chapter change
+            # Afficher l'introduction du chapitre quand il change
             if level.chapter != last_chapter:
                 renderer.print_chapter_intro(
                     level.chapter, get_chapter_title(level.chapter)
@@ -84,15 +84,15 @@ class Game:
         self.sandbox.teardown()
 
     def _play_level(self, level):
-        """Play a single level."""
-        # Set up sandbox
+        """Jouer un seul niveau."""
+        # Préparer le bac à sable
         self.sandbox.create(level.sandbox)
         self.current_cwd = self.sandbox.root
         self.hint_system = HintSystem(level.hints)
         self.last_stdout = ""
         self.score.start_level()
 
-        # Show level intro
+        # Afficher l'introduction du niveau
         renderer.print_level_intro(
             level.id, level.title, level.narrative, level.riddle
         )
@@ -103,20 +103,20 @@ class Game:
             self.hint_system.get_total_hints(),
         )
         renderer.dim(
-            "  Type 'help' for commands, 'hint' for a hint, 'goal' to see the riddle again\n"
+            "  Tape 'help' pour les commandes, 'hint' pour un indice, 'goal' pour revoir l'énigme\n"
         )
 
         while self.running:
-            # Check sandbox integrity
+            # Vérifier l'intégrité du bac à sable
             if not self.sandbox.is_intact():
                 renderer.error(
-                    "\n  You have destroyed the ancient server! Rebuilding from backup...\n"
+                    "\n  Tu as détruit l'ancien serveur ! Reconstruction depuis la sauvegarde...\n"
                 )
                 self.sandbox.rebuild(level.sandbox)
                 self.current_cwd = self.sandbox.root
                 continue
 
-            # Get input
+            # Lire la saisie
             rel_path = self.sandbox.get_relative_path(self.current_cwd)
             try:
                 cmd = input(renderer.prompt_string(rel_path))
@@ -129,19 +129,19 @@ class Game:
             if not cmd:
                 continue
 
-            # Handle meta-commands
+            # Gérer les méta-commandes
             if self._handle_meta_command(cmd, level):
                 continue
 
-            # Handle cd specially
+            # Gérer cd spécialement
             if cmd == "cd" or cmd.startswith("cd "):
                 self._handle_cd(cmd)
                 continue
 
-            # Execute command in sandbox
+            # Exécuter la commande dans le bac à sable
             self._execute_command(cmd)
 
-            # Check goals after each command
+            # Vérifier les objectifs après chaque commande
             all_passed, results = check_goals(
                 level.goals, self.sandbox.root, self.current_cwd, self.last_stdout
             )
@@ -159,7 +159,7 @@ class Game:
                     try:
                         input(
                             renderer.colorize(
-                                "  Press ENTER to continue...\n", renderer.Color.DIM
+                                "  Appuie sur ENTRÉE pour continuer...\n", renderer.Color.DIM
                             )
                         )
                     except (EOFError, KeyboardInterrupt):
@@ -167,15 +167,15 @@ class Game:
                 return
 
     def _handle_meta_command(self, cmd, level):
-        """Handle game meta-commands. Returns True if handled."""
+        """Gérer les méta-commandes du jeu. Retourne True si la commande est traitée."""
         lower = cmd.lower()
 
         if lower == "hint":
             hint = self.hint_system.get_next_hint()
             if hint:
-                renderer.hint_text(f"\n  Hint: {hint}\n")
+                renderer.hint_text(f"\n  Indice : {hint}\n")
             else:
-                renderer.dim("  No more hints available for this level.\n")
+                renderer.dim("  Plus aucun indice disponible pour ce niveau.\n")
             return True
 
         elif lower in ("goal", "objective", "riddle"):
@@ -186,17 +186,17 @@ class Game:
 
         elif lower == "score":
             print()
-            renderer.info(f"  Total score: {self.score.total_score}")
-            renderer.info(f"  Levels completed: {self.score.levels_completed}")
+            renderer.info(f"  Score total : {self.score.total_score}")
+            renderer.info(f"  Niveaux terminés : {self.score.levels_completed}")
             print()
             return True
 
         elif lower == "skip":
-            renderer.dim(f"  Skipping level {level.id}...")
-            return False  # Let the game loop advance
+            renderer.dim(f"  Passage du niveau {level.id}...")
+            return False  # Laisser la boucle du jeu avancer
 
         elif lower in ("quit", "exit"):
-            renderer.dim("  Farewell, adventurer. Your progress has been saved.\n")
+            renderer.dim("  Adieu, aventurier. Ta progression a été sauvegardée.\n")
             self.running = False
             return True
 
@@ -223,12 +223,12 @@ class Game:
                 )
                 renderer.print_completion(level.title, points, bonus_text)
                 self.score.save(level.id)
-            return not all_passed  # If passed, return False to exit level loop
+            return not all_passed  # Si réussi, retourne False pour sortir de la boucle du niveau
 
         return False
 
     def _handle_cd(self, cmd):
-        """Handle cd command by updating tracked cwd."""
+        """Gérer la commande cd en mettant à jour le dossier courant suivi."""
         parts = cmd.split(maxsplit=1)
         target = parts[1] if len(parts) > 1 else None
 
@@ -237,20 +237,20 @@ class Game:
             if target and not os.path.isdir(
                 os.path.normpath(os.path.join(self.current_cwd, target))
             ):
-                renderer.error(f"  bash: cd: {target}: No such file or directory")
+                renderer.error(f"  bash: cd: {target}: Aucun fichier ou dossier de ce type")
             else:
                 renderer.error(
-                    "  An invisible barrier blocks your path... "
-                    "You cannot leave the server."
+                    "  Une barrière invisible bloque ton chemin... "
+                    "Tu ne peux pas quitter le serveur."
                 )
         else:
             self.current_cwd = new_path
 
     def _execute_command(self, cmd):
-        """Execute a shell command in the sandbox."""
+        """Exécuter une commande shell dans le bac à sable."""
         env = os.environ.copy()
         env["HOME"] = self.sandbox.root
-        # Prevent the command from escaping via HOME
+        # Empêcher la commande de sortir du bac à sable via HOME
         env["OLDPWD"] = self.current_cwd
 
         try:
@@ -268,26 +268,26 @@ class Game:
             if result.stderr:
                 print(result.stderr, end="" if result.stderr.endswith("\n") else "\n")
         except subprocess.TimeoutExpired:
-            renderer.error("  Command timed out (10s limit).")
+            renderer.error("  Commande interrompue (limite de 10 s).")
             self.last_stdout = ""
         except Exception as e:
-            renderer.error(f"  Error: {e}")
+            renderer.error(f"  Erreur : {e}")
             self.last_stdout = ""
 
     def _print_help(self):
-        """Print help for meta-commands."""
+        """Afficher l'aide des méta-commandes."""
         print()
         renderer.box(
-            "Game Commands:\n"
-            "  hint      - Get a hint (costs points)\n"
-            "  goal      - Show the current riddle again\n"
-            "  check     - Check your progress on goals\n"
-            "  score     - Show your current score\n"
-            "  skip      - Skip this level\n"
-            "  help      - Show this help\n"
-            "  quit      - Save and exit\n"
+            "Commandes du jeu :\n"
+            "  hint      - Obtenir un indice (coûte des points)\n"
+            "  goal      - Afficher à nouveau l'énigme en cours\n"
+            "  check     - Vérifier ta progression sur les objectifs\n"
+            "  score     - Afficher ton score actuel\n"
+            "  skip      - Passer ce niveau\n"
+            "  help      - Afficher cette aide\n"
+            "  quit      - Sauvegarder et quitter\n"
             "\n"
-            "Use real terminal commands to solve puzzles!\n"
+            "Utilise de vraies commandes du terminal pour résoudre les énigmes !\n"
             "  ls, cd, cat, touch, mkdir, rm, grep, find, ...",
             renderer.Color.BLUE,
         )

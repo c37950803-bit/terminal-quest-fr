@@ -18,19 +18,19 @@ class ScoreTracker:
         self.level_start_time = time.time()
 
     def complete_level(self, base_points, par_time, hints_used):
-        """Calculate and add points for completing a level."""
+        """Calcule et ajoute les points pour un niveau terminé."""
         elapsed = time.time() - self.level_start_time if self.level_start_time else 0
 
         points = base_points
         bonus_text = None
 
-        # Time bonus
+        # Bonus de rapidité
         if elapsed < par_time:
             time_bonus = int(base_points * 0.5)
             points += time_bonus
-            bonus_text = f"Speed bonus: +{time_bonus}"
+            bonus_text = f"Bonus rapidité : +{time_bonus}"
 
-        # Hint penalty
+        # Pénalité pour les indices
         penalty = hints_used * HINT_PENALTY
         points = max(0, points - penalty)
 
@@ -40,22 +40,22 @@ class ScoreTracker:
         return points, bonus_text
 
     def save(self, last_level_id):
-        """Save progress to disk."""
+        """Sauvegarde la progression sur le disque."""
         self.last_completed_level = last_level_id
         data = {
             "total_score": self.total_score,
             "levels_completed": self.levels_completed,
             "last_completed_level": last_level_id,
         }
-        with open(SAVE_FILE, "w") as f:
+        with open(SAVE_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f)
 
     def load(self):
-        """Load progress from disk. Returns True if save exists."""
+        """Charge la progression depuis le disque. Retourne True si une sauvegarde existe."""
         if not os.path.isfile(SAVE_FILE):
             return False
         try:
-            with open(SAVE_FILE, "r") as f:
+            with open(SAVE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             self.total_score = data.get("total_score", 0)
             self.levels_completed = data.get("levels_completed", 0)
@@ -66,6 +66,6 @@ class ScoreTracker:
 
     @staticmethod
     def reset_save():
-        """Delete the save file."""
+        """Supprime le fichier de sauvegarde."""
         if os.path.isfile(SAVE_FILE):
             os.remove(SAVE_FILE)

@@ -1,61 +1,61 @@
-# Terminal Quest: The Lost Server
+# Terminal Quest : Le Serveur Perdu
 
-A terminal-based game where you learn common shell commands by solving riddles and finding hidden files.
+Un jeu en terminal où tu apprends les commandes shell courantes en résolvant des énigmes et en trouvant des fichiers cachés.
 
-## Getting Started
+## Pour commencer
 
-Make sure you have Python 3 installed, then run:
+Vérifie que Python 3 est installé, puis lance :
 
 ```bash
 python3 main.py
 ```
 
-No external dependencies required — the game uses only the Python standard library.
+Aucune dépendance externe : le jeu n'utilise que la bibliothèque standard de Python.
 
-## Command Line Options
+## Options en ligne de commande
 
-| Command | Description |
+| Commande | Description |
 |---------|-------------|
-| `python3 main.py` | Start the game (resumes from last save if available) |
-| `python3 main.py --reset` | Delete saved progress and start fresh |
-| `python3 main.py --level 3-1` | Jump directly to a specific level |
+| `python3 main.py` | Démarrer le jeu (reprend la dernière sauvegarde si elle existe) |
+| `python3 main.py --reset` | Effacer la progression sauvegardée et recommencer à zéro |
+| `python3 main.py --level 3-1` | Aller directement à un niveau précis |
 
-## In-Game Commands
+## Commandes du jeu
 
-While playing, you can use these special commands alongside regular terminal commands:
+Pendant la partie, tu peux utiliser ces commandes spéciales en plus des commandes habituelles du terminal :
 
-| Command | Description |
+| Commande | Description |
 |---------|-------------|
-| `hint` | Get a hint for the current level (costs points) |
-| `goal` | Re-display the current riddle |
-| `check` | Check your progress on the current level's goals |
-| `score` | Show your current score and levels completed |
-| `skip` | Skip the current level |
-| `help` | Show available game commands |
-| `quit` | Save progress and exit |
+| `hint` | Obtenir un indice pour le niveau en cours (coûte des points) |
+| `goal` | Afficher à nouveau l'énigme en cours |
+| `check` | Vérifier ta progression sur les objectifs du niveau |
+| `score` | Afficher ton score et les niveaux terminés |
+| `skip` | Passer le niveau en cours |
+| `help` | Afficher les commandes du jeu |
+| `quit` | Sauvegarder et quitter |
 
-## How It Works
+## Comment ça marche
 
-- Each level creates a **sandboxed directory** with files and folders for you to explore.
-- You solve puzzles using **real terminal commands** (`ls`, `cd`, `cat`, `grep`, etc.).
-- The game checks whether you've achieved the level's goals after each command.
-- You earn points for completing levels, with bonuses for speed and penalties for using hints.
-- Progress is saved automatically to `~/.terminal_quest_save.json`.
+- Chaque niveau crée un **dossier isolé** avec des fichiers et des dossiers à explorer.
+- Tu résous les énigmes avec de **vraies commandes du terminal** (`ls`, `cd`, `cat`, `grep`, etc.).
+- Le jeu vérifie si tu as atteint les objectifs du niveau après chaque commande.
+- Tu gagnes des points en terminant les niveaux, avec des bonus de rapidité et des pénalités pour les indices.
+- La progression est sauvegardée automatiquement dans `~/.terminal_quest_save.json`.
 
-## Chapters
+## Chapitres
 
-1. **First Steps** — `pwd`, `ls`, `ls -a`, `cd`, `cd ..`
-2. **Creating & Destroying** — `touch`, `mkdir`, `mkdir -p`, `rm`, `rm -r`
-3. **Reading & Writing** — `cat`, `echo >`, `tail`, `echo >>`
-4. **Moving & Copying** — `mv`, `cp`, wildcards (`*.log`)
-5. **Searching** — `grep`, `grep -r`, `find`, `find -type -name`
-6. **Pipes & Power** — `|`, `wc`, `sort`, `uniq`, output redirection
-7. **The Final Challenge** — A boss level combining everything
+1. **Premiers pas** — `pwd`, `ls`, `ls -a`, `cd`, `cd ..`
+2. **Créer et détruire** — `touch`, `mkdir`, `mkdir -p`, `rm`, `rm -r`
+3. **Lire et écrire** — `cat`, `echo >`, `tail`, `echo >>`
+4. **Déplacer et copier** — `mv`, `cp`, jokers (`*.log`)
+5. **Chercher** — `grep`, `grep -r`, `find`, `find -type -name`
+6. **Tubes et puissance** — `|`, `wc`, `sort`, `uniq`, redirection de sortie
+7. **Le défi final** — un niveau final qui combine tout
 
-## Tips
+## Astuces
 
-- Hidden files start with a dot (`.`) — use `ls -a` to see them.
-- Use `hint` if you're stuck — hints go from vague to specific.
-- The game uses `bash` to run your commands, even if your default shell is different.
-- If you accidentally destroy the sandbox (`rm -rf *`), the game will rebuild it for you.
-- You can always type `goal` to re-read the current riddle.
+- Les fichiers cachés commencent par un point (`.`) — utilise `ls -a` pour les voir.
+- Utilise `hint` si tu es bloqué — les indices vont du plus vague au plus précis.
+- Le jeu utilise `bash` pour exécuter tes commandes, même si ton shell par défaut est différent.
+- Si tu détruis le bac à sable par accident (`rm -rf *`), le jeu le reconstruit pour toi.
+- Tu peux toujours taper `goal` pour relire l'énigme en cours.

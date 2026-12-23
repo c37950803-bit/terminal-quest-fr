@@ -3,13 +3,13 @@
     {
       "id": "2-1",
       "chapter": 2,
-      "title": "The Blank Slate",
-      "narrative": "The server's security system demands proof that you're a real sysadmin. It wants you to create a specific file as a test. If the file appears, the system will trust you.",
-      "riddle": "The server speaks: 'Prove yourself to me,\nCreate a file called access_key — let it be.\nNo content needed, just the name will do,\nA gentle touch creates something new.'",
+      "title": "La page blanche",
+      "narrative": "Le système de sécurité du serveur exige la preuve que tu es un vrai administrateur système. Il veut que tu crées un fichier précis comme test. Si le fichier apparaît, le système te fera confiance.",
+      "riddle": "Le serveur parle : « Prouve-moi qui tu es,\nCrée un fichier appelé access_key — ainsi soit-il.\nPas besoin de contenu, le nom suffit,\nUne simple caresse crée du neuf. »",
       "commands_taught": ["touch"],
       "sandbox": {
         "files": {
-          "instructions.txt": "Create a file called 'access_key' to prove you belong here."
+          "instructions.txt": "Crée un fichier appelé 'access_key' pour prouver que tu es ici chez toi."
         },
         "dirs": []
       },
@@ -17,9 +17,9 @@
         {"type": "file_exists", "path": "access_key"}
       ],
       "hints": [
-        "You need to create a new, empty file.",
-        "The 'touch' command creates a new file if it doesn't exist.",
-        "Try: touch access_key"
+        "Tu dois créer un nouveau fichier vide.",
+        "La commande 'touch' crée un nouveau fichier s'il n'existe pas.",
+        "Essaie : touch access_key"
       ],
       "points": 10,
       "par_time_seconds": 60
@@ -27,9 +27,9 @@
     {
       "id": "2-2",
       "chapter": 2,
-      "title": "Building Rooms",
-      "narrative": "Access granted! The server needs you to organize its chaos. Files are scattered everywhere. Start by creating a proper directory structure to sort things out.",
-      "riddle": "The server's files are all a mess,\nBuild a room to fix this stress.\nA directory named 'sorted' is what we need,\nCreate the folder, plant the seed.",
+      "title": "Construire des pièces",
+      "narrative": "Accès accordé ! Le serveur a besoin que tu ranges son désordre. Des fichiers traînent partout. Commence par créer une vraie structure de dossiers pour tout trier.",
+      "riddle": "Les fichiers du serveur sont en pagaille,\nConstruis une pièce pour régler ce grabuge.\nUn dossier nommé 'sorted', voilà ce qu'il faut,\nCrée le dossier, plante le tout.",
       "commands_taught": ["mkdir"],
       "sandbox": {
         "files": {
@@ -43,9 +43,9 @@
         {"type": "dir_exists", "path": "sorted"}
       ],
       "hints": [
-        "You need to create a new directory (folder).",
-        "The 'mkdir' command makes a new directory.",
-        "Try: mkdir sorted"
+        "Tu dois créer un nouveau dossier.",
+        "La commande 'mkdir' crée un nouveau dossier.",
+        "Essaie : mkdir sorted"
       ],
       "points": 10,
       "par_time_seconds": 60
@@ -53,13 +53,13 @@
     {
       "id": "2-3",
       "chapter": 2,
-      "title": "Nested Construction",
-      "narrative": "Good, but the server needs a deeper structure. It wants you to create an entire path of directories at once — a vault within a vault within a vault.",
-      "riddle": "Three rooms deep, a path must be laid,\ndata/backup/2003 — the structure displayed.\nCreate them all in a single command's might,\nA special flag lets you build the path outright.",
+      "title": "Construction imbriquée",
+      "narrative": "Bien, mais le serveur veut une structure plus profonde. Il exige un chemin entier de dossiers d'un seul coup — un coffre dans un coffre dans un coffre.",
+      "riddle": "Trois pièces de profondeur, un chemin à tracer,\ndata/backup/2003 — la structure à créer.\nConstruis tout cela d'une seule commande,\nUne option spéciale laisse le chemin se fonder.",
       "commands_taught": ["mkdir -p"],
       "sandbox": {
         "files": {
-          "blueprint.txt": "Required structure: data/backup/2003"
+          "blueprint.txt": "Structure requise : data/backup/2003"
         },
         "dirs": []
       },
@@ -67,9 +67,9 @@
         {"type": "dir_exists", "path": "data/backup/2003"}
       ],
       "hints": [
-        "You need to create multiple nested directories at once.",
-        "mkdir alone won't work for nested paths — you need a flag for 'parents'.",
-        "Try: mkdir -p data/backup/2003"
+        "Tu dois créer plusieurs dossiers imbriqués d'un seul coup.",
+        "mkdir seul ne suffit pas pour un chemin imbriqué — il faut une option pour les 'parents'.",
+        "Essaie : mkdir -p data/backup/2003"
       ],
       "points": 15,
       "par_time_seconds": 90
@@ -77,15 +77,15 @@
     {
       "id": "2-4",
       "chapter": 2,
-      "title": "Demolition",
-      "narrative": "A corrupted file is causing the server to malfunction! The file is infected with bad data and must be destroyed before it spreads.",
-      "riddle": "A virus lurks in a file called 'malware.dat',\nRemove it quickly — squash it flat!\nDelete the threat with a simple command,\nSave the server from the villain's hand.",
+      "title": "Démolition",
+      "narrative": "Un fichier corrompu fait dysfonctionner le serveur ! Le fichier est infecté par de mauvaises données et doit être détruit avant de contaminer le reste.",
+      "riddle": "Un virus se cache dans 'malware.dat',\nSupprime-le vite — écrase-le net !\nÉlimine la menace d'une simple commande,\nSauve le serveur des griffes du méchant.",
       "commands_taught": ["rm"],
       "sandbox": {
         "files": {
-          "important_data.txt": "KEEP THIS FILE SAFE!",
-          "malware.dat": "CORRUPTED DATA — DESTROY THIS FILE",
-          "system.log": "Alert: malware.dat detected. Remove immediately."
+          "important_data.txt": "GARDE CE FICHIER EN SÉCURITÉ !",
+          "malware.dat": "DONNÉES CORROMPUES — DÉTRUIRE CE FICHIER",
+          "system.log": "Alerte : malware.dat détecté. À supprimer immédiatement."
         },
         "dirs": []
       },
@@ -94,9 +94,9 @@
         {"type": "file_exists", "path": "important_data.txt"}
       ],
       "hints": [
-        "You need to delete a specific file, but be careful not to delete the wrong ones!",
-        "The 'rm' command removes files. Use it with the filename.",
-        "Try: rm malware.dat"
+        "Tu dois supprimer un fichier précis, mais attention à ne pas supprimer les autres !",
+        "La commande 'rm' supprime des fichiers. Utilise-la avec le nom du fichier.",
+        "Essaie : rm malware.dat"
       ],
       "points": 15,
       "par_time_seconds": 60
@@ -104,16 +104,16 @@
     {
       "id": "2-5",
       "chapter": 2,
-      "title": "Clean Sweep",
-      "narrative": "The malware left behind an entire directory of junk data. It's a whole tree of corrupted files that must be purged. A simple rm won't work on directories...",
-      "riddle": "A folder full of digital rot,\n'junk_data' holds a tangled knot.\nRemove the tree, from root to leaf,\nA recursive flag brings sweet relief.",
+      "title": "Grand nettoyage",
+      "narrative": "Le logiciel malveillant a laissé tout un dossier de données inutiles. C'est un arbre entier de fichiers corrompus à purger. Un simple rm ne suffit pas pour les dossiers...",
+      "riddle": "Un dossier plein de pourriture numérique,\n'junk_data' cache un sacré fouillis.\nSupprime l'arbre, de la racine aux feuilles,\nUne option récursive soulage aussitôt.",
       "commands_taught": ["rm -r"],
       "sandbox": {
         "files": {
-          "keep_this.txt": "Important! Do not delete!",
-          "junk_data/file1.tmp": "corrupted",
-          "junk_data/file2.tmp": "corrupted",
-          "junk_data/sub/file3.tmp": "corrupted"
+          "keep_this.txt": "Important ! Ne pas supprimer !",
+          "junk_data/file1.tmp": "corrompu",
+          "junk_data/file2.tmp": "corrompu",
+          "junk_data/sub/file3.tmp": "corrompu"
         },
         "dirs": ["junk_data/sub"]
       },
@@ -122,9 +122,9 @@
         {"type": "file_exists", "path": "keep_this.txt"}
       ],
       "hints": [
-        "You need to delete an entire directory and everything inside it.",
-        "The rm command needs a recursive flag to remove directories.",
-        "Try: rm -r junk_data"
+        "Tu dois supprimer tout un dossier et tout ce qu'il contient.",
+        "La commande rm a besoin d'une option récursive pour supprimer des dossiers.",
+        "Essaie : rm -r junk_data"
       ],
       "points": 15,
       "par_time_seconds": 90

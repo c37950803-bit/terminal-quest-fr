@@ -7,7 +7,7 @@ class HintSystem:
         return self.hints_used < len(self.hints)
 
     def get_next_hint(self):
-        """Return the next hint, or None if all used."""
+        """Retourne l'indice suivant, ou None si tous ont été utilisés."""
         if not self.has_hints():
             return None
         hint = self.hints[self.hints_used]

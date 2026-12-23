@@ -3,9 +3,9 @@
     {
       "id": "6-1",
       "chapter": 6,
-      "title": "Chaining Commands",
-      "narrative": "The server has a massive user list. You need to find which users are admins by reading the file and searching the output. Two commands, connected by a pipe.",
-      "riddle": "A list of users, long and wide,\nBut only 'admin' ones you need to find inside.\nChain two commands with a pipe so grand,\nRead the file, then search — hand in hand.",
+      "title": "Enchaîner les commandes",
+      "narrative": "Le serveur contient une immense liste d'utilisateurs. Tu dois trouver quels utilisateurs sont administrateurs en lisant le fichier puis en filtrant la sortie. Deux commandes reliées par un tube.",
+      "riddle": "Une liste d'utilisateurs, longue et large,\nMais seuls les 'admin' comptent pour ce barrage.\nRelie deux commandes d'un tube si grand,\nLis le fichier, puis cherche — main dans la main.",
       "commands_taught": ["|", "cat | grep"],
       "sandbox": {
         "files": {
@@ -18,9 +18,9 @@
         {"type": "output_contains", "value": "root:admin"}
       ],
       "hints": [
-        "You need to read a file AND search its contents in one command.",
-        "The '|' (pipe) sends the output of one command as input to another.",
-        "Try: cat users.txt | grep admin"
+        "Tu dois lire un fichier ET chercher dans son contenu en une seule commande.",
+        "Le '|' (tube) envoie la sortie d'une commande comme entrée à une autre.",
+        "Essaie : cat users.txt | grep admin"
       ],
       "points": 15,
       "par_time_seconds": 90
@@ -28,14 +28,14 @@
     {
       "id": "6-2",
       "chapter": 6,
-      "title": "Counting Words",
-      "narrative": "The server's error log might be corrupted. You need to count how many lines it has to verify its integrity. The expected count is displayed, and you must output the actual count.",
-      "riddle": "How many lines does the error log hold?\nCount them up — let the number be told.\nA command exists that counts with ease,\nLines, words, or bytes — take your pick, if you please.",
+      "title": "Compter les mots",
+      "narrative": "Le journal d'erreurs du serveur est peut-être corrompu. Tu dois compter combien de lignes il contient pour vérifier son intégrité. Le nombre attendu est affiché, et tu dois produire le nombre réel.",
+      "riddle": "Combien de lignes le journal d'erreurs contient-il ?\nCompte-les — donne le nombre, c'est utile.\nUne commande existe qui compte sans effort,\nLignes, mots ou octets — choisis ton sort.",
       "commands_taught": ["wc"],
       "sandbox": {
         "files": {
           "error.log": "ERROR: Disk read failure at sector 42\nERROR: Memory allocation failed\nERROR: Network timeout on port 8080\nERROR: Authentication failure for user 'ghost'\nERROR: File not found: /secret/data.enc\nERROR: Permission denied: /root/vault\nERROR: Connection refused from 192.168.1.42\nERROR: Buffer overflow detected\nERROR: Segmentation fault in module X\nERROR: Stack trace dumped to core.log",
-          "expected.txt": "The error log should have exactly 10 lines."
+          "expected.txt": "Le journal d'erreurs doit contenir exactement 10 lignes."
         },
         "dirs": []
       },
@@ -43,9 +43,9 @@
         {"type": "output_contains", "value": "10"}
       ],
       "hints": [
-        "You need to count the number of lines in a file.",
-        "The 'wc' command counts lines (-l), words (-w), or characters (-c).",
-        "Try: wc -l error.log"
+        "Tu dois compter le nombre de lignes d'un fichier.",
+        "La commande 'wc' compte les lignes (-l), les mots (-w) ou les caractères (-c).",
+        "Essaie : wc -l error.log"
       ],
       "points": 15,
       "par_time_seconds": 90
@@ -53,9 +53,9 @@
     {
       "id": "6-3",
       "chapter": 6,
-      "title": "Order from Chaos",
-      "narrative": "The access log shows IP addresses that connected to the server. Some appear multiple times. Find the duplicate entries by sorting the list and filtering unique values.",
-      "riddle": "IPs connect, some more than once,\nSort them out — don't be a dunce.\nPipe through sort, then find what's shared,\nDuplicates revealed, none will be spared.",
+      "title": "De l'ordre dans le chaos",
+      "narrative": "Le journal d'accès affiche les adresses IP qui se sont connectées au serveur. Certaines apparaissent plusieurs fois. Trouve les entrées en double en triant la liste et en filtrant les valeurs uniques.",
+      "riddle": "Des IP se connectent, parfois plus d'une fois,\nTrie-les — ne reste pas dans le brouillard.\nPasse par sort, puis trouve ce qui se répète,\nLes doublons révélés, aucun ne s'arrête.",
       "commands_taught": ["sort", "uniq"],
       "sandbox": {
         "files": {
@@ -68,9 +68,9 @@
         {"type": "output_contains", "value": "10.0.0.42"}
       ],
       "hints": [
-        "You need to find which IPs appear more than once. Sort first, then find duplicates.",
-        "'sort' orders lines, 'uniq -d' shows only duplicates (requires sorted input).",
-        "Try: sort access_ips.txt | uniq -d"
+        "Tu dois trouver quelles IP apparaissent plus d'une fois. Trie d'abord, puis cherche les doublons.",
+        "'sort' ordonne les lignes, 'uniq -d' affiche seulement les doublons (entrée triée requise).",
+        "Essaie : sort access_ips.txt | uniq -d"
       ],
       "points": 20,
       "par_time_seconds": 120
@@ -78,9 +78,9 @@
     {
       "id": "6-4",
       "chapter": 6,
-      "title": "The Filtered Log",
-      "narrative": "The server's main log contains thousands of entries of different types: INFO, WARN, ERROR. You need to find out how many ERROR entries there are and which are most common. Chain multiple commands together!",
-      "riddle": "Errors hide in a sea of log lines,\nFilter, sort, and count — read between the signs.\nHow many of each error type appear?\nChain your commands, make the answer clear.",
+      "title": "Le journal filtré",
+      "narrative": "Le journal principal du serveur contient des milliers d'entrées de types différents : INFO, WARN, ERROR. Tu dois trouver combien d'entrées ERROR il y a et lesquelles sont les plus fréquentes. Enchaîne plusieurs commandes !",
+      "riddle": "Les erreurs se cachent dans une mer de lignes,\nFiltre, trie et compte — lis entre les signes.\nCombien de chaque type d'erreur apparaît ?\nEnchaîne tes commandes, que la réponse soit claire.",
       "commands_taught": ["grep | sort | uniq -c"],
       "sandbox": {
         "files": {
@@ -94,9 +94,9 @@
         {"type": "output_contains", "value": "auth_failure"}
       ],
       "hints": [
-        "First filter only ERROR lines, then sort them, then count unique occurrences.",
-        "Chain: grep to filter, sort to order, uniq -c to count.",
-        "Try: grep ERROR main.log | sort | uniq -c"
+        "Filtre d'abord les lignes ERROR, trie-les, puis compte les occurrences uniques.",
+        "Chaîne : grep pour filtrer, sort pour ordonner, uniq -c pour compter.",
+        "Essaie : grep ERROR main.log | sort | uniq -c"
       ],
       "points": 25,
       "par_time_seconds": 120
@@ -104,15 +104,15 @@
     {
       "id": "6-5",
       "chapter": 6,
-      "title": "Redirect and Conquer",
-      "narrative": "The phantom_admin left a final test. Extract all lines containing 'SECRET' from multiple files and save the results to a file called 'collected_secrets.txt'. The server will verify the output file.",
-      "riddle": "Secrets scattered across the land,\nGather them all with a single command.\nSearch through everything, collect what you find,\nRedirect the output — leave nothing behind.",
+      "title": "Rediriger et conquérir",
+      "narrative": "phantom_admin a laissé une dernière épreuve. Extrais toutes les lignes contenant 'SECRET' depuis plusieurs fichiers et enregistre le résultat dans un fichier appelé 'collected_secrets.txt'. Le serveur vérifiera le fichier produit.",
+      "riddle": "Des secrets éparpillés aux quatre vents,\nRassemble-les tous d'une seule commande.\nCherche partout, collecte ce que tu trouves,\nRedirige la sortie — ne laisse rien derrière.",
       "commands_taught": ["> (redirect)"],
       "sandbox": {
         "files": {
-          "file1.txt": "Normal data here\nSECRET: alpha_protocol\nMore normal data",
-          "file2.txt": "Just regular stuff\nNothing to see here",
-          "file3.txt": "SECRET: omega_protocol\nRegular information\nSECRET: delta_protocol"
+          "file1.txt": "Données normales ici\nSECRET: alpha_protocol\nAutres données normales",
+          "file2.txt": "Des choses ordinaires\nRien à voir ici",
+          "file3.txt": "SECRET: omega_protocol\nInformation ordinaire\nSECRET: delta_protocol"
         },
         "dirs": []
       },
@@ -123,9 +123,9 @@
         {"type": "file_contains", "path": "collected_secrets.txt", "value": "delta_protocol"}
       ],
       "hints": [
-        "Search for 'SECRET' across all files and save the results to a new file.",
-        "Use grep to search, then '>' to redirect output into a file.",
-        "Try: grep SECRET *.txt > collected_secrets.txt"
+        "Cherche 'SECRET' dans tous les fichiers et enregistre le résultat dans un nouveau fichier.",
+        "Utilise grep pour chercher, puis '>' pour rediriger la sortie vers un fichier.",
+        "Essaie : grep SECRET *.txt > collected_secrets.txt"
       ],
       "points": 25,
       "par_time_seconds": 120

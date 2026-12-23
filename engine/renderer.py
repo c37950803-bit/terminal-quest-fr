@@ -2,7 +2,25 @@ import os
 import shutil
 
 
-# ANSI color codes
+def enable_windows_ansi():
+    """Active les codes couleur ANSI dans la console Windows (cmd/PowerShell)."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            for handle_id in (-11, -12):  # sortie standard et erreur standard
+                handle = kernel32.GetStdHandle(handle_id)
+                mode = ctypes.c_ulong()
+                if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+                    kernel32.SetConsoleMode(handle, mode.value | 0x0004)
+        except Exception:
+            pass
+
+
+enable_windows_ansi()
+
+
+# Codes de couleur ANSI
 class Color:
     RESET = "\033[0m"
     BOLD = "\033[1m"
@@ -37,42 +55,42 @@ def bold(text):
 
 
 def narrative(text):
-    """Print story/narrative text in green."""
+    """Affiche un texte narratif en vert."""
     print(colorize(text, Color.GREEN))
 
 
 def riddle(text):
-    """Print riddle text in yellow italic."""
+    """Affiche une énigme en jaune italique."""
     print(colorize(text, Color.YELLOW + Color.ITALIC))
 
 
 def hint_text(text):
-    """Print hint text in cyan."""
+    """Affiche un indice en cyan."""
     print(colorize(text, Color.CYAN))
 
 
 def error(text):
-    """Print error text in red."""
+    """Affiche un message d'erreur en rouge."""
     print(colorize(text, Color.RED))
 
 
 def success(text):
-    """Print success text in bold green."""
+    """Affiche un message de réussite en vert gras."""
     print(colorize(text, Color.BOLD + Color.GREEN))
 
 
 def info(text):
-    """Print info text in blue."""
+    """Affiche une information en bleu."""
     print(colorize(text, Color.BLUE))
 
 
 def dim(text):
-    """Print dimmed text."""
+    """Affiche un texte atténué."""
     print(colorize(text, Color.DIM))
 
 
 def box(text, color=Color.CYAN):
-    """Draw a box around text."""
+    """Dessine un cadre autour d'un texte."""
     width = get_terminal_width() - 2
     lines = text.split("\n")
     max_len = min(max(len(line) for line in lines), width - 4)
@@ -88,7 +106,7 @@ def box(text, color=Color.CYAN):
 
 
 def header(text):
-    """Print a centered header."""
+    """Affiche un titre centré."""
     width = get_terminal_width()
     padded = f" {text} "
     centered = padded.center(width, "━")
@@ -96,18 +114,18 @@ def header(text):
 
 
 def separator():
-    """Print a horizontal separator."""
+    """Affiche un séparateur horizontal."""
     width = get_terminal_width()
     print(colorize("─" * width, Color.DIM))
 
 
 def clear_screen():
-    """Clear the terminal screen."""
-    os.system("clear" if os.name != "nt" else "cls")
+    """Efface l'écran du terminal."""
+    os.system("cls" if os.name == "nt" else "clear")
 
 
 def print_title():
-    """Print the game title screen."""
+    """Affiche l'écran de titre du jeu."""
     clear_screen()
     title = r"""
   ╔════════════════════════════════════════════════════════╗
@@ -124,24 +142,24 @@ def print_title():
   ║            | |_| | |_| | |___ ___) || |                ║
   ║             \__\_\\___/|_____|____/ |_|                ║
   ║                                                        ║
-  ║            ~ The Lost Server ~                         ║
+  ║            ~ Le Serveur Perdu ~                       ║
   ║                                                        ║
   ╚════════════════════════════════════════════════════════╝
 """
     print(colorize(title, Color.CYAN + Color.BOLD))
     narrative(
-        "  You are a junior sysadmin who has discovered an ancient,\n"
-        "  forgotten server in the basement of your company.\n"
-        "  The server contains encrypted secrets left behind by\n"
-        "  a legendary hacker. Use your terminal skills to uncover them.\n"
+        "  Tu es un jeune administrateur système qui a découvert un ancien\n"
+        "  serveur oublié dans le sous-sol de son entreprise.\n"
+        "  Le serveur contient des secrets chiffrés laissés par\n"
+        "  un hacker légendaire. Utilise tes talents du terminal pour les percer.\n"
     )
 
 
 def print_chapter_intro(chapter_num, chapter_title):
-    """Print chapter transition screen."""
+    """Affiche l'écran de transition entre chapitres."""
     separator()
     print()
-    header(f"CHAPTER {chapter_num}")
+    header(f"CHAPITRE {chapter_num}")
     print()
     box(chapter_title, Color.MAGENTA)
     print()
@@ -149,9 +167,9 @@ def print_chapter_intro(chapter_num, chapter_title):
 
 
 def print_level_intro(level_id, title, narrative_text, riddle_text):
-    """Print level introduction."""
+    """Affiche l'introduction d'un niveau."""
     print()
-    header(f"Level {level_id}: {title}")
+    header(f"Niveau {level_id} : {title}")
     print()
     narrative(narrative_text)
     print()
@@ -160,44 +178,44 @@ def print_level_intro(level_id, title, narrative_text, riddle_text):
 
 
 def print_score_bar(level_id, score, hints_used, hints_total):
-    """Print a compact status bar."""
+    """Affiche une barre d'état compacte."""
     hints_remaining = hints_total - hints_used
     bar = (
-        f"{colorize('Level:', Color.DIM)} {colorize(level_id, Color.WHITE + Color.BOLD)}  "
-        f"{colorize('Score:', Color.DIM)} {colorize(str(score), Color.YELLOW + Color.BOLD)}  "
-        f"{colorize('Hints:', Color.DIM)} {colorize(str(hints_remaining), Color.CYAN + Color.BOLD)}/{hints_total}"
+        f"{colorize('Niveau :', Color.DIM)} {colorize(level_id, Color.WHITE + Color.BOLD)}  "
+        f"{colorize('Score :', Color.DIM)} {colorize(str(score), Color.YELLOW + Color.BOLD)}  "
+        f"{colorize('Indices :', Color.DIM)} {colorize(str(hints_remaining), Color.CYAN + Color.BOLD)}/{hints_total}"
     )
     print(bar)
     separator()
 
 
 def print_completion(level_title, points_earned, bonus_text=None):
-    """Print level completion message."""
+    """Affiche le message de fin de niveau."""
     print()
-    success("  ✓ LEVEL COMPLETE!")
+    success("  ✓ NIVEAU TERMINÉ !")
     print()
-    box(f"  {level_title}\n  Points earned: {points_earned}" +
+    box(f"  {level_title}\n  Points gagnés : {points_earned}" +
         (f"\n  {bonus_text}" if bonus_text else ""), Color.GREEN)
     print()
 
 
 def print_game_over(total_score, levels_completed, total_levels):
-    """Print game completion screen."""
+    """Affiche l'écran de fin de jeu."""
     clear_screen()
     print()
-    header("CONGRATULATIONS!")
+    header("FÉLICITATIONS !")
     print()
     box(
-        f"You have conquered The Lost Server!\n\n"
-        f"  Levels completed: {levels_completed}/{total_levels}\n"
-        f"  Final score: {total_score}\n\n"
-        f"  The legendary hacker's secrets are yours.\n"
-        f"  You are now a Terminal Master.",
+        f"Tu as conquis Le Serveur Perdu !\n\n"
+        f"  Niveaux terminés : {levels_completed}/{total_levels}\n"
+        f"  Score final : {total_score}\n\n"
+        f"  Les secrets du hacker légendaire sont à toi.\n"
+        f"  Tu es maintenant un Maître du Terminal.",
         Color.YELLOW
     )
     print()
 
 
 def prompt_string(rel_path):
-    """Generate the game prompt string."""
+    """Génère la chaîne d'invite du jeu."""
     return f"{colorize('[Terminal Quest]', Color.MAGENTA)} {colorize('~' + rel_path, Color.BLUE + Color.BOLD)} $ "

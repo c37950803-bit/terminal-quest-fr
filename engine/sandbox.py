@@ -12,9 +12,9 @@ class Sandbox:
         self._registered_cleanup = False
 
     def create(self, level_definition):
-        """Create a sandboxed filesystem from a level definition.
+        """Crée un système de fichiers isolé à partir de la définition d'un niveau.
 
-        Returns the sandbox root path.
+        Retourne le chemin racine du bac à sable.
         """
         self.teardown()
 
@@ -22,12 +22,12 @@ class Sandbox:
         self.root = os.path.join(tempfile.gettempdir(), f"terminal_quest_{sandbox_id}")
         os.makedirs(self.root, exist_ok=True)
 
-        # Create directories
+        # Créer les dossiers
         for dir_path in level_definition.get("dirs", []):
             full_path = os.path.join(self.root, dir_path)
             os.makedirs(full_path, exist_ok=True)
 
-        # Create files with content
+        # Créer les fichiers avec leur contenu
         for file_path, content in level_definition.get("files", {}).items():
             full_path = os.path.join(self.root, file_path)
             parent = os.path.dirname(full_path)
@@ -44,21 +44,21 @@ class Sandbox:
         return self.root
 
     def teardown(self):
-        """Remove the sandbox directory."""
+        """Supprime le dossier du bac à sable."""
         if self.root and os.path.exists(self.root):
             shutil.rmtree(self.root, ignore_errors=True)
             self.root = None
 
     def is_intact(self):
-        """Check if the sandbox root still exists."""
+        """Vérifie que la racine du bac à sable existe encore."""
         return self.root is not None and os.path.isdir(self.root)
 
     def rebuild(self, level_definition):
-        """Rebuild the sandbox from scratch."""
+        """Reconstruit le bac à sable depuis zéro."""
         return self.create(level_definition)
 
     def get_filesystem_state(self, path=None):
-        """Get a recursive snapshot of all files and directories."""
+        """Retourne un instantané récursif de tous les fichiers et dossiers."""
         root = path or self.root
         if not root or not os.path.exists(root):
             return {"exists": False}
@@ -77,14 +77,14 @@ class Sandbox:
                     with open(full_path, "r") as f:
                         state["files"][rel_path] = f.read()
                 except (UnicodeDecodeError, PermissionError):
-                    state["files"][rel_path] = "<binary or unreadable>"
+                    state["files"][rel_path] = "<binaire ou illisible>"
 
         return state
 
     def resolve_path(self, target, current_cwd):
-        """Resolve a cd target path, ensuring it stays within the sandbox.
+        """Résout une cible de cd en restant dans le bac à sable.
 
-        Returns the new absolute path, or None if invalid/escaped.
+        Retourne le nouveau chemin absolu, ou None s'il est invalide ou sort du bac à sable.
         """
         if not target or target == "~":
             return self.root
@@ -97,7 +97,7 @@ class Sandbox:
         else:
             resolved = os.path.normpath(os.path.join(current_cwd, target))
 
-        # Block escape from sandbox
+        # Empêcher de sortir du bac à sable
         if not resolved.startswith(self.root):
             return None
 
@@ -107,7 +107,7 @@ class Sandbox:
         return None
 
     def get_relative_path(self, absolute_path):
-        """Get the path relative to sandbox root, prefixed with /."""
+        """Retourne le chemin relatif à la racine du bac à sable, préfixé par /."""
         if not self.root or not absolute_path:
             return "/"
         rel = os.path.relpath(absolute_path, self.root)
