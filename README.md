@@ -7,7 +7,8 @@ Jeu éducatif en terminal pour apprendre les commandes shell courantes en résol
 ![Dépendances](https://img.shields.io/badge/Dépendances-aucune-brightgreen)
 ![Niveaux](https://img.shields.io/badge/Niveaux-28%20en%207%20chapitres-orange)
 
-> **Adaptation française et réécriture : camerouncameroun (GitHub : [c37950803-bit](https://github.com/c37950803-bit))**  
+> **Auteur et mainteneur de cette version : camerouncameroun (GitHub : [c37950803-bit](https://github.com/c37950803-bit))**  
+> Adaptation française complète, corrections et documentation.  
 > D'après l'œuvre originale *Terminal Quest: The Lost Server* de **Alexander Haberzettl** (GitHub : [alexanderhaberzettl](https://github.com/alexanderhaberzettl)), distribuée sous licence MIT.
 
 ## L'histoire
@@ -42,8 +43,8 @@ Cette version est une adaptation complète en français du jeu original :
 ## Installation et lancement
 
 ```bash
-git clone https://github.com/c37950803-bit/terminal-quest.git
-cd terminal-quest
+git clone https://github.com/c37950803-bit/terminal-quest-fr.git
+cd terminal-quest-fr
 python3 main.py
 ```
 
@@ -99,6 +100,7 @@ levels/
   chapter1_basics.json  à chapter7_boss.json : 28 niveaux
 README.md               ce fichier
 HOW_TO_PLAY.md          guide complet du joueur
+ARCHITECTURE.md         documentation technique du fonctionnement
 LICENSE                 licence MIT
 ```
 
@@ -113,9 +115,23 @@ La progression est enregistrée dans `~/.terminal_quest_save.json`.
 
 Ce projet est distribué sous **licence MIT**. Le texte complet figure dans le fichier [LICENSE](LICENSE).
 
-Conformément à la licence MIT, les mentions de droits d'auteur sont conservées :
+La licence MIT autorise la réutilisation, la modification et la redistribution. Elle impose de conserver la mention de droits d'auteur et le texte de la licence dans toute copie ou partie substantielle du logiciel.
 
-- **Œuvre originale** : Copyright (c) Alexander Haberzettl — *Terminal Quest: The Lost Server*, dépôt original : `https://github.com/alexanderhaberzettl/terminal-quest`.
-- **Adaptation française** : Copyright (c) 2026 camerouncameroun (c37950803-bit) — traduction complète, corrections d'encodage et documentation.
+### Œuvre originale
 
-Toute copie ou réutilisation doit conserver ces mentions et le texte de la licence MIT.
+- **Titre** : *Terminal Quest: The Lost Server*
+- **Auteur** : Alexander Haberzettl
+- **Dépôt** : `https://github.com/alexanderhaberzettl/terminal-quest`
+- **Licence** : MIT
+
+### Adaptation française (ce dépôt)
+
+- **Auteur** : camerouncameroun (c37950803-bit)
+- **Contenu réécrit** :
+  - traduction complète des textes : interface, chapitres, récits, énigmes, indices, messages d'erreur, contenus des fichiers et documentation ;
+  - correction de l'encodage UTF-8 pour Windows, Linux et macOS ;
+  - activation automatique des couleurs ANSI sous Windows ;
+  - ajout des documents `HOW_TO_PLAY.md`, `ARCHITECTURE.md` et du fichier `LICENSE` ;
+  - amélioration de la présentation du dépôt (README, badges, mots-clés).
+
+L'auteur de l'adaptation conserve ses droits d'auteur sur ses contributions. Les droits d'auteur de l'œuvre originale restent à Alexander Haberzettl. Toute copie ou réutilisation doit conserver ces deux mentions et le texte de la licence MIT.
