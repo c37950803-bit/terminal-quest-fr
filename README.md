@@ -2,6 +2,11 @@
 
 Jeu éducatif en terminal pour apprendre les commandes shell courantes en résolvant des énigmes et en trouvant des fichiers cachés.
 
+![Python](https://img.shields.io/badge/Python-3.6%2B-blue)
+![Licence](https://img.shields.io/badge/Licence-MIT-green)
+![Dépendances](https://img.shields.io/badge/Dépendances-aucune-brightgreen)
+![Niveaux](https://img.shields.io/badge/Niveaux-28%20en%207%20chapitres-orange)
+
 > **Adaptation française et réécriture : camerouncameroun (GitHub : [c37950803-bit](https://github.com/c37950803-bit))**  
 > D'après l'œuvre originale *Terminal Quest: The Lost Server* de **Alexander Haberzettl** (GitHub : [alexanderhaberzettl](https://github.com/alexanderhaberzettl)), distribuée sous licence MIT.
 
@@ -99,9 +104,10 @@ LICENSE                 licence MIT
 
 La progression est enregistrée dans `~/.terminal_quest_save.json`.
 
-## Documentation complète
+## Documentation
 
-Le guide détaillé (options, commandes du jeu, astuces) se trouve dans [HOW_TO_PLAY.md](HOW_TO_PLAY.md).
+- [HOW_TO_PLAY.md](HOW_TO_PLAY.md) : guide du joueur (options, commandes du jeu, astuces).
+- [ARCHITECTURE.md](ARCHITECTURE.md) : fonctionnement interne (boucle de jeu, bac à sable, validation, score, format des niveaux).
 
 ## Licence et attribution
 
